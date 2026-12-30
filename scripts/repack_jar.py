@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repack the official Mercury 0.4.0 jar with the patched WineMetalGL core.
+"""Repack the official Mercury 0.5.0 jar with the patched WineMetalGL core.
 
 Compared with the official jar, the output differs in exactly three entries:
 
@@ -49,7 +49,7 @@ def main() -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     ap.add_argument("--official-jar", required=True, type=Path,
-                    help="unmodified mercury-0.4.0.jar from the Mercury release")
+                    help="unmodified mercury-0.5.0.jar from the Mercury release")
     ap.add_argument("--dylib", required=True, type=Path,
                     help="libwinemetalgl.dylib built by scripts/build_dylib.sh")
     ap.add_argument("--notice", required=True, type=Path,

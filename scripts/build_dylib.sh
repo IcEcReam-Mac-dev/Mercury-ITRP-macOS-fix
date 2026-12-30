@@ -5,7 +5,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 FORK_URL="${WMGL_FORK_URL:-https://github.com/IcEcReam-Mac-dev/WineMetalGL.git}"
-REF="${WMGL_REF:-macos-compat-0.4.0-wmgl4.10.0}"
+REF="${WMGL_REF:-macos-compat-0.5.0-wmgl4.10.0}"
 SRC_DIR="${WMGL_SRC_DIR:-$ROOT/build/WineMetalGL}"
 BUILD_DIR="${WMGL_BUILD_DIR:-$SRC_DIR/build/arm64-release}"
 

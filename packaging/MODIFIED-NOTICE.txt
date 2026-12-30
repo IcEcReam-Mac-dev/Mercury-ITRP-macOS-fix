@@ -7,7 +7,7 @@ Original project : Mercury        https://github.com/pparanoiidd/mercury
 Original author  : pparanoiidd
 Original license : LGPL-3.0-or-later (see META-INF/LICENSE and META-INF/licenses/)
 Bundled core     : WineMetalGL    https://github.com/metalsharp/WineMetalGL (LGPL-3.0-or-later)
-Mod file         : mercury-0.4.0 (unmodified)
+Mod file         : mercury-0.5.0 (unmodified)
 
 What was changed
 ----------------
@@ -37,16 +37,16 @@ What was changed
    staged into a cache directory of their own instead of reusing one that
    already holds the official core.
 
-Everything else in the jar is the original Mercury 0.4.0 content.
+Everything else in the jar is the original Mercury 0.5.0 content.
 
 Source
 ------
 The changed WineMetalGL source is kept as three commits on branch
-fix/macos-shader-compat (tag macos-compat-0.4.0-wmgl4.10.0) of the
+fix/macos-shader-compat (tag macos-compat-0.5.0-wmgl4.10.0) of the
 WineMetalGL fork, on top of upstream tag winemetalgl-4.10.0
 (3e4c7d295e4a7bdf700dcff475ed6114a46c5680):
 
-  https://github.com/IcEcReam-Mac-dev/WineMetalGL/compare/3e4c7d295e4a7bdf700dcff475ed6114a46c5680...macos-compat-0.4.0-wmgl4.10.0
+  https://github.com/IcEcReam-Mac-dev/WineMetalGL/compare/3e4c7d295e4a7bdf700dcff475ed6114a46c5680...macos-compat-0.5.0-wmgl4.10.0
 
 Build and repack scripts, the full notice and the corresponding-source offer
 are in the project repository:
