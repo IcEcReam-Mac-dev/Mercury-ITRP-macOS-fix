@@ -1,0 +1,57 @@
+MODIFIED NOTICE
+===============
+
+This jar is NOT an official Mercury release. It is a modified build.
+
+Original project : Mercury        https://github.com/pparanoiidd/mercury
+Original author  : pparanoiidd
+Original license : LGPL-3.0-or-later (see META-INF/LICENSE and META-INF/licenses/)
+Bundled core     : WineMetalGL    https://github.com/metalsharp/WineMetalGL (LGPL-3.0-or-later)
+Mod file         : mercury-0.4.0 (unmodified)
+
+What was changed
+----------------
+
+1. natives/macos-arm64/libwinemetalgl.dylib was replaced with a build of
+   WineMetalGL 4.10.0 carrying three commits of its own (two changes and
+   their tests):
+
+   a. src/core/shader/tolerance.{h,cpp}
+      A new tolerance rule for GLSL that desktop drivers accept and glslang
+      refuses: a global "const T name = expr;" whose initializer is not a
+      constant expression ("global const initializers must be constant")
+      loses its const and is set at the start of main(), in declaration
+      order. Shader packs written against desktop drivers (iterationRP
+      0.8.31) now compile unchanged.
+
+   b. src/core/texture_storage.mm
+      imageView(): when an image's declared format has a different component
+      type from the bound texture's, and the same texel size, the texture's
+      own format is used, as desktop drivers do. An integer declaration is
+      left alone (texture atomics ask for their R32 view with it). Without
+      this, a normalized declaration over a float texture (iterationRP's
+      bloom passes declare their RGBA16F colortex8 as rgba16) stores through
+      an UNORM view and the pass's output is garbage.
+
+2. natives/macos-arm64/fingerprint.txt was changed so that these natives are
+   staged into a cache directory of their own instead of reusing one that
+   already holds the official core.
+
+Everything else in the jar is the original Mercury 0.4.0 content.
+
+Source
+------
+The changed WineMetalGL source is kept as three commits on branch
+fix/macos-shader-compat (tag macos-compat-0.4.0-wmgl4.10.0) of the
+WineMetalGL fork, on top of upstream tag winemetalgl-4.10.0
+(3e4c7d295e4a7bdf700dcff475ed6114a46c5680):
+
+  https://github.com/IcEcReam-Mac-dev/WineMetalGL/compare/3e4c7d295e4a7bdf700dcff475ed6114a46c5680...macos-compat-0.4.0-wmgl4.10.0
+
+Build and repack scripts, the full notice and the corresponding-source offer
+are in the project repository:
+
+  https://github.com/IcEcReam-Mac-dev/Mercury-ITRP-macOS-fix
+
+This build is not endorsed by the authors of Mercury or WineMetalGL.
+Use at your own risk.
